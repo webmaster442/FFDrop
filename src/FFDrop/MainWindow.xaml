@@ -77,14 +77,17 @@
                 <Separator />
                 <MenuItem Header="Script">
                     <MenuItem
+                        Click="ScriptRadioClick"
                         Header="Create shell script &amp; ask to run it"
                         IsCheckable="True"
                         IsChecked="{Binding Settings.CreateShellConfirmRun}" />
                     <MenuItem
+                        Click="ScriptRadioClick"
                         Header="Create shell script &amp; start on drop"
                         IsCheckable="True"
                         IsChecked="{Binding Settings.CreateShellRun}" />
                     <MenuItem
+                        Click="ScriptRadioClick"
                         Header="Crearte only shell script"
                         IsCheckable="True"
                         IsChecked="{Binding Settings.CreateShell}" />
@@ -219,7 +222,21 @@
                     Grid.Column="0"
                     Margin="8,0"
                     VerticalContentAlignment="Center"
-                    Text="{Binding Settings.OutputDirectory, UpdateSourceTrigger=PropertyChanged}" />
+                    Text="{Binding Settings.OutputDirectory, UpdateSourceTrigger=PropertyChanged}">
+                    <TextBox.Style>
+                        <Style
+                            BasedOn="{StaticResource {x:Type TextBox}}"
+                            TargetType="TextBox">
+                            <Style.Triggers>
+                                <DataTrigger
+                                    Binding="{Binding Settings.OutputFolderInvalid}"
+                                    Value="True">
+                                    <Setter Property="Background" Value="Red" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBox.Style>
+                </TextBox>
                 <Button
                     Grid.Column="1"
                     Margin="0,0,8,0"

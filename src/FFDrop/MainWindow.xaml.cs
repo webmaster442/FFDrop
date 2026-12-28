@@ -1,5 +1,6 @@
 ﻿using System.Diagnostics;
 using System.Windows;
+using System.Windows.Controls;
 
 using FFDrop.Model;
 using FFDrop.Tools;
@@ -82,4 +83,19 @@ public partial class MainWindow : Window
             FileName = "https://github.com/webmaster442/FFDrop",
             UseShellExecute = true
         });
+
+    private void ScriptRadioClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is MenuItem clickedItem
+            && clickedItem.Parent is ItemsControl scriptMenu
+            && DataContext is MainWindowViewModel vm)
+        {
+            foreach (MenuItem item in scriptMenu.Items.OfType<MenuItem>())
+            {
+                item.IsChecked = (item == clickedItem);
+            }
+            vm.Settings.SaveShellRunSettings();
+        }
+        
+    }
 }

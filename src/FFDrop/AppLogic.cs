@@ -91,8 +91,8 @@ internal sealed class AppLogic
         }
 
         builder
-            .WithInfoMessageBox("Conversion finished", title)
             .WithTerminalProgrssHidden()
+            .WithInfoMessageBox("Conversion finished", title)
             .WithFolderOpenedInExplorer(_settings.OutputDirectory)
             .WithExit();
 

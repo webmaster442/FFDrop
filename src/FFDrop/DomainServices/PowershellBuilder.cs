@@ -20,9 +20,31 @@ internal sealed class PowershellBuilder
                 )
 
                 Add-Type -AssemblyName System.Windows.Forms
-                [System.Windows.Forms.MessageBox]::Show($Text, $Title, 'OK', 'Information')
-            }
 
+                $owner = New-Object System.Windows.Forms.Form
+                $owner.TopMost = $true
+                $owner.ShowInTaskbar = $false
+                $owner.Size = New-Object System.Drawing.Size(1, 1)
+                $owner.StartPosition = 'CenterScreen'
+                $owner.Opacity = 0
+
+                try
+                {
+                    $owner.Show()
+                    $owner.Activate()
+
+                    [System.Windows.Forms.MessageBox]::Show(
+                        $owner,
+                        $Text,
+                        $Title,
+                        [System.Windows.Forms.MessageBoxButtons]::OK,
+                        [System.Windows.Forms.MessageBoxIcon]::Information)
+                }
+                finally
+                {
+                    $owner.Dispose()
+                }
+            }
             """);
     }
 

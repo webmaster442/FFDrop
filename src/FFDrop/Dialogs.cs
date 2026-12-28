@@ -2,7 +2,6 @@
 
 using FFDrop.DomainServices;
 using FFDrop.Utils;
-using FFDrop.Utils.FFProbe;
 
 using Microsoft.Win32;
 
@@ -45,7 +44,10 @@ internal class Dialogs : IDialogs
     {
         var selector = new Microsoft.Win32.OpenFolderDialog();
         if (!string.IsNullOrWhiteSpace(startFolder))
-            selector.DefaultDirectory = startFolder;
+        {
+            selector.InitialDirectory = startFolder;
+        }
+
         if (selector.ShowDialog() == true)
         {
             return selector.FolderName;

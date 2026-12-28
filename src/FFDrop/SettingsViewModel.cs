@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System.ComponentModel.DataAnnotations;
+using System.IO;
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -14,8 +15,12 @@ internal partial class SettingsViewModel : ObservableObject
     [ObservableProperty]
     public partial string OutputDirectory { get; set; }
 
+    [ObservableProperty]
+    public partial bool OutputFolderInvalid { get; set; }
+
     partial void OnOutputDirectoryChanged(string value)
     {
+        OutputFolderInvalid = !Directory.Exists(value);
         Settings.Default.OutputDirectory = value;
         Settings.Default.Save();
     }
@@ -23,29 +28,12 @@ internal partial class SettingsViewModel : ObservableObject
     [ObservableProperty]
     public partial bool CreateShellConfirmRun { get; set; }
 
-    partial void OnCreateShellConfirmRunChanged(bool value)
-    {
-        Settings.Default.CreateShellConfirmRun = value;
-        Settings.Default.Save();
-    }
-
     [ObservableProperty]
     public partial bool CreateShellRun { get; set; }
-
-    partial void OnCreateShellRunChanged(bool value)
-    {
-        Settings.Default.CreateShellRun = value;
-        Settings.Default.Save();
-    }
 
     [ObservableProperty]
     public partial bool CreateShell { get; set; }
 
-    partial void OnCreateShellChanged(bool value)
-    {
-        Settings.Default.CreateShell = value;
-        Settings.Default.Save();
-    }
 
     [ObservableProperty]
     public partial bool AllwaysOnTop { get; set; }
@@ -108,5 +96,13 @@ internal partial class SettingsViewModel : ObservableObject
         {
             OutputDirectory = selection;
         }
+    }
+
+    public void SaveShellRunSettings()
+    {
+        Settings.Default.CreateShell = CreateShell;
+        Settings.Default.CreateShellRun = CreateShellRun;
+        Settings.Default.CreateShellConfirmRun = CreateShellConfirmRun;
+        Settings.Default.Save();
     }
 }
